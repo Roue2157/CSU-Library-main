@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-labelledby="title desc">
+  <title id="title">自习助手 · SeatNote</title>
+  <desc id="desc">中南大学潇湘校区馆。Android 8.0 及以上，版本 0.8.0。右侧的时钟指向默认执行时间六点半。</desc>
+  <rect width="1080" height="300" fill="#faf9f4"/>
+  <g fill="#141415">
+    <rect x="48" y="33" width="40" height="40"/>
+    <path d="M55 44h5l8 3 8-3h5v18h-5l-8 3-8-3h-5z M68 47v18" stroke="#faf9f4" stroke-width="2.5" fill="none"/>
+    <text x="101" y="61" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="900" letter-spacing="2" textLength="146" lengthAdjust="spacingAndGlyphs">SEATNOTE</text>
+    <path d="M280 39l-12 28" stroke="#141415" stroke-width="2.5"/>
+    <text x="299" y="61" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="2">CSU LIBRARY</text>
+    <rect x="264" y="157" width="212" height="37" fill="#ffe600"/>
+    <text x="42" y="184" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Source Han Sans SC,sans-serif" font-size="103" letter-spacing="6" font-weight="900" stroke="#141415" stroke-width="3">自习助手</text>
+    <rect x="48" y="219" width="174" height="47" rx="23.5"/>
+    <text x="135" y="250" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700">Android 8.0+</text>
+    <rect x="232" y="219" width="110" height="47" rx="23.5" fill="#ffe600"/>
+    <text x="287" y="250" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="800">v0.8.0</text>
+    <text x="365" y="251" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="700" font-size="25">潇湘校区馆</text>
+  </g>
+  <path d="M567 300L747 42v258z" fill="#2143ed"/>
+  <path d="M922 0h158v300H922a150 150 0 0 1 0-300" fill="#fa3425"/>
+  <path d="M992 0v300m25-300v300m25-300v300m25-300v300" stroke="#141415" stroke-width="9"/>
+  <circle cx="812" cy="150" r="128" fill="#141415"/>
+  <circle cx="802" cy="140" r="125" fill="#ffe600" stroke="#141415" stroke-width="6"/>
+  <g fill="none" stroke="#141415">
+    <path d="M802 32v16m108 92h-16m-92 108v-16m-108-92h16" stroke-width="7"/>
+    <path d="M748 46.5l5 8.7m103-8.7l-5 8.7m44.5 30.8-8.7 5m8.7 103-8.7-5M856 233.5l-5-8.7m-103 8.7 5-8.7M708.5 194l8.7-5m-8.7-103 8.7 5" stroke-width="4.5"/>
+    <path d="M802 140v77m0-77-14 52" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <circle cx="802" cy="140" r="11" fill="#141415"/>
+  <circle cx="802" cy="140" r="4" fill="#faf9f4"/>
+  <path d="M802 140l51-64" stroke="#fa3425" stroke-width="4"/>
+  <circle cx="802" cy="140" r="5" fill="#fa3425"/>
+</svg>
