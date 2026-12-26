@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFLINE · 合成页面</title>
+<body>
+<script>
+const day = "TARGET_DATE";
+const scenario = "TEST_SCENARIO";
+const list = document.body;
+const area = "潇湘校区馆-五楼-B区";
+const time = day + " 07:30~22:00";
+const currentProbe = "TEST_KIND" === "current";
+if (currentProbe) {
+    const today = new Date(Date.parse(day + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
+    const active = {type:1, status:1, beginTime:day + " 07:30:00", showTime:time};
+    const canceled = {...active, status:6};
+    const inUse = {type:1, status:2, beginTime:today + " 07:30:00", endTime:today + " 22:00:00"};
+    const lists = {canceled:[inUse, canceled], active:[active], empty:[], conflict:[canceled, active]};
+    window.currentFixture = lists[scenario] ? {code:0, data:lists[scenario]} : {code:503, data:[]};
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "https://libzw.csu.edu.cn/h5/assets/index.offlinelab.js";
+    document.head.appendChild(script);
+}
+const item = (key, value, type="toastItem") =>
+    '<div class="' + type + '"><span>' + key + '：</span><span>' + value + '</span></div>';
+let selected;
+function result() {
+    if (scenario === "receipt" && selected === "XF5B002") return;
+    const lose = selected === "XF5B003" || (scenario === "rejected" && selected === "XF5B002");
+    list.innerHTML += '<div class="showInfoCon"><p class="infoText">' +
+        (lose ? '预约失败' : '预约成功！') + '</p>' +
+        item("时间", time) + item("地点", area) + item("座位", selected) +
+        (lose ? item("提示", "该座位已被预约") : "") + '</div>';
+}
+function showRules() {
+    const rules = document.createElement("div");
+    rules.className = "ruleCon ruleConMo";
+    rules.innerHTML = item("区域",area,"area_item") + item("座位",selected,"area_item") +
+        item("时间", time, "area_item") + '<div class="propsCon">模拟须知</div>' +
+        '<div class="bottomAction"><button>取消</button><button id="agree" disabled>已知晓</button></div>';
+    list.appendChild(rules);
+    document.getElementById("agree").onclick = () => { rules.remove(); result(); };
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.getElementById("agree").disabled = false;
+    }));
+}
+function seats() {
+    if (scenario === "loop") {
+        const mode = document.querySelector(".item");
+        mode.classList.add("itemActive");
+        setTimeout(() => mode.classList.remove("itemActive"), 830);
+        return;
+    }
+    list.innerHTML = '<div>地图模式</div><div class="item activeBtn itemActive">列表模式</div>' +
+        '<div>' + area + '</div><div>日期</div><label><input type="radio" checked>' +
+        day.slice(5) + ' 明天</label><div>时间</div><label><input type="radio" checked>07:30 - 22:00</label>' +
+        '<div class="seatItem activeBtn notSelected"><span>XF5B001</span><span>已占用</span></div>' +
+        '<div class="seatItem activeBtn"><span>XF5B003</span></div>' +
+        '<div class="seatItem activeBtn"><span>XF5B002</span></div>' +
+        '<div class="seatItem activeBtn"><span>XF5B004</span></div>' +
+        '<div id="selection">已选座位： -</div><button class="reserve-btn" disabled>立即预约</button>';
+    const reserve = document.querySelector(".reserve-btn");
+    reserve.onclick = showRules;
+    for (const el of document.querySelectorAll(".seatItem:not(.notSelected)")) {
+        el.onclick = () => {
+            if (el.innerText === "XF5B002" && scenario === "stuck") return;
+            el.classList.add("active");
+            selected = el.innerText;
+            document.getElementById("selection").innerText = "已选座位： " + selected;
+            reserve.disabled = false;
+        };
+    }
+}
+onhashchange = function() {
+    if (location.hash.startsWith("#/mo/seat/space")) {
+        list.innerHTML = '<div>' + day + ' 明天</div><div class="libraryItem cardItem">' +
+            '<div class="leftBadge">潇湘校区馆</div><div>- 分类 -</div>' +
+            '<div class="bottomItem"><div class="title"><span>B区</span><span>五楼</span></div></div>' +
+            '<div>总数</div><div>4</div>' +
+            '<div>空闲</div><div>3</div><button>预约</button></div>';
+        document.querySelector("button").onclick = () => {
+            location.hash = "#/mo/seat/appointment?id=123&date=" + day;
+        };
+    } else if (location.hash.startsWith("#/mo/seat/appointment")) {
+        list.innerHTML = '<div class="item activeBtn" onclick="seats()">列表模式</div>' +
+            '<div>' + area + '</div><label><input type="radio" checked>' +
+            day.slice(5) + ' 明天</label><label><input type="radio" checked>07:30 - 22:00</label>';
+    } else if (location.hash === "#/mo/seat") list.innerHTML = "<p>潇湘校区馆</p><div>空闲 2 / 总数 3</div>";
+    else if (location.hash === "#/login") list.innerHTML = "<p>请重新登录</p>";
+    else list.innerHTML = "<p>座位预约</p><p>当前预约</p><p>我的中心</p>";
+};
+location.hash = currentProbe && scenario === "expired" ? "#/login" : "#/mo/home";
+</script>
+</body>

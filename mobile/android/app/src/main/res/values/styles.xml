@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pine">#09554B</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:colorAccent">#0000FF</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:alertDialogTheme">@style/PosterDialog</item>
+    </style>
+    <style name="PosterDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:colorAccent">#0000FF</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:colorPrimary">#000000</item>
+        <item name="android:textColorPrimary">#000000</item>
+        <item name="android:backgroundDimAmount">1</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
