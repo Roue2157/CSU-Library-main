@@ -1,4 +1,5 @@
 ![自习助手 SeatNote · 潇湘校区馆 · Android 8.0 及以上 · v0.8.0](mobile/docs/cover.svg)
+> **本项目仅允许校内学生使用，禁止商用以及收费，约了图书馆就去不要浪费资源！！！**
 
 <p align="center">
   <a href="https://github.com/Roue2157/CSU-Library-main/releases"><b>APK 发布页</b></a>　·　
@@ -8,8 +9,9 @@
 </p>
 
 **自习助手** 是为中南大学潇湘校区馆开发的非官方 Android 客户端。你可以在手机上排好常用座位的优先级，设定每天的执行时间。任务由手机执行，电脑可以关机。
-
+****
 > **获取应用**　在 [Releases](https://github.com/Roue2157/CSU-Library-main/releases) 的 Assets 中找 `.apk` 安装包。若暂未提供，请按[构建说明](mobile/README.md#从源码构建)自行编译。GitHub 的 Source code 压缩包不能直接安装到手机。
+
 
 ## 第一次使用
 
